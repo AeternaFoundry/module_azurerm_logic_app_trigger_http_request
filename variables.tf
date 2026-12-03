@@ -25,6 +25,14 @@ EOT
     ])
     error_message = "must be valid JSON"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.logic_app_trigger_http_requests : (
+        v.relative_path == null || (can(regex("^[A-Za-z0-9_/}{]+$", v.relative_path)))
+      )
+    ])
+    error_message = "can only contain alphanumeric characters, underscores, forward slashes and curly braces"
+  }
+  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
